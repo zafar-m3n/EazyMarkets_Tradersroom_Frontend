@@ -17,7 +17,8 @@ import WithdrawalsPage from "@/pages/client/withdrawals";
 // import WalletHistoryPage from "@/pages/client/wallet-history";
 import TicketsPage from "@/pages/client/tickets";
 import SupportTicketDetails from "@/pages/client/tickets/SupportTicketDetails";
-import MarketEventsPage from "@/pages/client/market-events";
+// Market events temporarily disabled
+// import MarketEventsPage from "@/pages/client/market-events";
 import ProfilePage from "@/pages/client/profile";
 
 import AdminDashboardPage from "@/pages/admin/dashboard";
@@ -46,7 +47,7 @@ function App() {
     // { path: "/wallet-history", element: WalletHistoryPage },
     { path: "/tickets", element: TicketsPage },
     { path: "/tickets/:ticketId", element: SupportTicketDetails },
-    { path: "/market-events", element: MarketEventsPage },
+    // { path: "/market-events", element: MarketEventsPage },
     { path: "/profile", element: ProfilePage },
     { path: "/platform", element: Platform },
   ];

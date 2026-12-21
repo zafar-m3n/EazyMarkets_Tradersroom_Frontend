@@ -14,7 +14,7 @@ const initialFeatures = {
   Withdrawal: true,
   "Wallet History": false,
   Tickets: true,
-  "Market Events": true,
+  "Market Events": false,
   Platform: true,
 };
 

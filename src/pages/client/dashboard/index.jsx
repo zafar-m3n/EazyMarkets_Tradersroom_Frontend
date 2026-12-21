@@ -30,12 +30,12 @@ const Dashboard = () => {
       description: "Withdraw your available funds securely.",
       route: "/withdrawals",
     },
-    {
-      icon: "mdi:calendar-month-outline",
-      title: "Market Events",
-      description: "Stay updated with important market news.",
-      route: "/market-events",
-    },
+    // {
+    //   icon: "mdi:calendar-month-outline",
+    //   title: "Market Events",
+    //   description: "Stay updated with important market news.",
+    //   route: "/market-events",
+    // },
     {
       icon: "mdi:headset",
       title: "Support",
