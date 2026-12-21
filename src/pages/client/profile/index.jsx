@@ -24,12 +24,12 @@ const Profile = () => {
           <ProfileForm />
         </div>
         <div className="col-span-1 lg:col-span-2 space-y-6">
-          <KycDocumentsTable />
-          <WithdrawalMethodsTable />
           <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg p-6 border border-gray-100 dark:border-gray-700 w-full">
             <Heading className="mb-4">Wallet History</Heading>
             <Switch isOn={walletHistoryOn} onToggle={handleWalletHistoryToggle} label="Enable wallet history" />
           </div>
+          <KycDocumentsTable />
+          <WithdrawalMethodsTable />
           <ChangePasswordForm />
         </div>
       </div>
