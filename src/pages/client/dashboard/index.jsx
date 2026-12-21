@@ -4,20 +4,23 @@ import DefaultLayout from "@/layouts/DefaultLayout";
 import token from "@/lib/utilities";
 import Icon from "@/components/ui/Icon";
 import Heading from "@/components/ui/Heading";
+import useFeatures from "@/hooks/useFeatures";
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const features = useFeatures();
 
   const user = token.getUserData();
   const userName = user?.full_name || "User";
 
   const cards = [
-    // {
-    //   icon: "mdi:wallet-outline",
-    //   title: "Wallet",
-    //   description: "Check your balance and view wallet details.",
-    //   route: "/wallet-history",
-    // },
+    {
+      icon: "mdi:wallet-outline",
+      title: "Wallet",
+      description: "Check your balance and view wallet details.",
+      route: "/wallet-history",
+      feature: "Wallet History",
+    },
     {
       icon: "mdi:bank-transfer",
       title: "Deposit",
@@ -30,12 +33,13 @@ const Dashboard = () => {
       description: "Withdraw your available funds securely.",
       route: "/withdrawals",
     },
-    // {
-    //   icon: "mdi:calendar-month-outline",
-    //   title: "Market Events",
-    //   description: "Stay updated with important market news.",
-    //   route: "/market-events",
-    // },
+    {
+      icon: "mdi:calendar-month-outline",
+      title: "Market Events",
+      description: "Stay updated with important market news.",
+      route: "/market-events",
+      feature: "Market Events",
+    },
     {
       icon: "mdi:headset",
       title: "Support",
@@ -59,7 +63,7 @@ const Dashboard = () => {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl">
-        {cards.map((card, index) => (
+        {cards.filter((card) => !card.feature || features[card.feature]).map((card, index) => (
           <div
             key={index}
             onClick={() => navigate(card.route)}

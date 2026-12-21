@@ -6,10 +6,12 @@ import SidebarMenu from "./SidebarMenu";
 import logo from "@/assets/logo.webp";
 import logoWhite from "@/assets/logo-white.webp";
 import token from "@/lib/utilities";
+import useFeatures from "@/hooks/useFeatures";
 
 const Sidebar = ({ menuOpen, setMenuOpen }) => {
   const { theme } = useContext(ThemeContext);
   const location = useLocation();
+  const features = useFeatures();
 
   const user = token.getUserData();
   const userRole = user?.role || "client";
@@ -24,10 +26,10 @@ const Sidebar = ({ menuOpen, setMenuOpen }) => {
         { label: "Withdrawal", path: "/withdrawals" },
       ],
     },
-    // { label: "Wallet History", icon: "mdi:wallet-outline", path: "/wallet-history" },
+    { label: "Wallet History", icon: "mdi:wallet-outline", path: "/wallet-history", feature: "Wallet History" },
     { label: "Tickets", icon: "mdi:headset", path: "/tickets" },
-    // { label: "Market Events", icon: "mdi:calendar-month-outline", path: "/market-events" },
-    { label: "Platform", icon: "streamline-cyber:multi-platform-2", path: "/platform" },
+    { label: "Market Events", icon: "mdi:calendar-month-outline", path: "/market-events", feature: "Market Events" },
+    { label: "Platform", icon: "streamline-cyber:multi-platform-2", path: "/platform", feature: "Platform" },
     { label: "Profile", icon: "mdi:account-outline", path: "/profile" },
     { label: "Logout", icon: "mdi:logout", action: "logout" },
   ];
@@ -43,7 +45,7 @@ const Sidebar = ({ menuOpen, setMenuOpen }) => {
     { label: "Logout", icon: "mdi:logout", action: "logout" },
   ];
 
-  const menuItems = userRole === "admin" ? adminMenu : clientMenu;
+  const menuItems = userRole === "admin" ? adminMenu : clientMenu.filter((item) => !item.feature || features[item.feature]);
 
   const [transferOpen, setTransferOpen] = useState(false);
 

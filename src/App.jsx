@@ -13,12 +13,10 @@ import DashboardPage from "@/pages/client/dashboard";
 import DepositsPage from "@/pages/client/deposits";
 import DepositRequestPage from "@/pages/client/deposits/DepositRequest";
 import WithdrawalsPage from "@/pages/client/withdrawals";
-// Wallet history temporarily disabled
-// import WalletHistoryPage from "@/pages/client/wallet-history";
+import WalletHistoryPage from "@/pages/client/wallet-history";
 import TicketsPage from "@/pages/client/tickets";
 import SupportTicketDetails from "@/pages/client/tickets/SupportTicketDetails";
-// Market events temporarily disabled
-// import MarketEventsPage from "@/pages/client/market-events";
+import MarketEventsPage from "@/pages/client/market-events";
 import ProfilePage from "@/pages/client/profile";
 
 import AdminDashboardPage from "@/pages/admin/dashboard";
@@ -36,20 +34,22 @@ import PrivateRoute from "@/components/PrivateRoute";
 import PublicRoute from "@/components/PublicRoute";
 import token from "@/lib/utilities";
 import Platform from "@/pages/client/platform";
+import useFeatures from "@/hooks/useFeatures";
 
 function App() {
   const { theme } = useContext(ThemeContext);
+  const features = useFeatures();
   const clientRoutes = [
     { path: "/dashboard", element: DashboardPage },
     { path: "/deposits", element: DepositsPage },
     { path: "/deposits/new/:methodId", element: DepositRequestPage },
     { path: "/withdrawals", element: WithdrawalsPage },
-    // { path: "/wallet-history", element: WalletHistoryPage },
+    { path: "/wallet-history", element: WalletHistoryPage, feature: "Wallet History" },
     { path: "/tickets", element: TicketsPage },
     { path: "/tickets/:ticketId", element: SupportTicketDetails },
-    // { path: "/market-events", element: MarketEventsPage },
+    { path: "/market-events", element: MarketEventsPage, feature: "Market Events" },
     { path: "/profile", element: ProfilePage },
-    { path: "/platform", element: Platform },
+    { path: "/platform", element: Platform, feature: "Platform" },
   ];
 
   const adminRoutes = [
@@ -98,9 +98,13 @@ function App() {
               key={idx}
               path={route.path}
               element={
-                <PrivateRoute>
-                  <route.element />
-                </PrivateRoute>
+                route.feature && !features[route.feature] ? (
+                  <Navigate to="/dashboard" replace />
+                ) : (
+                  <PrivateRoute>
+                    <route.element />
+                  </PrivateRoute>
+                )
               }
             />
           ))}

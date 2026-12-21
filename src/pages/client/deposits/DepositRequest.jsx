@@ -1,3 +1,4 @@
+import { getFeatures } from "@/hooks/useFeatures";
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import DefaultLayout from "@/layouts/DefaultLayout";
@@ -58,7 +59,7 @@ const DepositRequest = () => {
       const res = await API.private.createDepositRequest(formData);
       if (res.status === 201 && res.data.code === "OK") {
         Notification.success(res.data.data.message || "Deposit request submitted successfully.");
-        navigate("/dashboard"); // was /wallet-history (temporarily disabled)
+        navigate(getFeatures()["Wallet History"] ? "/wallet-history" : "/dashboard");
       }
     } catch (error) {
       const msg = error.response?.data?.message || "Failed to submit deposit request.";

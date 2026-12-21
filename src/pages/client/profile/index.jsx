@@ -7,8 +7,12 @@ import ProfileForm from "./components/ProfileForm";
 import KycDocumentsTable from "./components/KycDocumentsTable";
 import WithdrawalMethodsTable from "./components/WithdrawalMethodsTable";
 import ChangePasswordForm from "./components/ChangePassword";
+import { DEFAULT_FEATURES, getFeatures, setFeature } from "@/hooks/useFeatures";
 
-// These switches only show a notice; they don't change any feature and aren't saved.
+const SHOW_HIDE_DELAY_MS = 5000;
+
+// Wallet History, Market Events and Platform really show/hide after the delay (see useFeatures).
+// The other switches only show a notice and aren't saved.
 const initialFeatures = {
   "Deposit Option": true,
   Withdrawal: true,
@@ -19,11 +23,13 @@ const initialFeatures = {
 };
 
 const Profile = () => {
-  const [features, setFeatures] = useState(initialFeatures);
+  const [features, setFeatures] = useState(() => ({ ...initialFeatures, ...getFeatures() }));
 
   const handleFeatureToggle = (name, checked) => {
     setFeatures((prev) => ({ ...prev, [name]: checked }));
     Notification.success(`${name} will be ${checked ? "enabled" : "disabled"} shortly.`);
+    // Not cleared on unmount on purpose: the change still applies if the client leaves the page.
+    if (name in DEFAULT_FEATURES) setTimeout(() => setFeature(name, checked), SHOW_HIDE_DELAY_MS);
   };
 
   return (

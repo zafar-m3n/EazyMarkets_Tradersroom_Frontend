@@ -1,3 +1,4 @@
+import { getFeatures } from "@/hooks/useFeatures";
 import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/layouts/DefaultLayout";
 import API from "@/services/index";
@@ -60,7 +61,7 @@ const ClientWithdrawals = () => {
       const res = await API.private.createWithdrawalRequest(formData);
       if (res.status === 201 && res.data.code === "OK") {
         Notification.success(res.data.data.message || "Withdrawal request submitted successfully.");
-        navigate("/dashboard"); // was /wallet-history (temporarily disabled)
+        navigate(getFeatures()["Wallet History"] ? "/wallet-history" : "/dashboard");
       } else {
         Notification.error(res.data.error || "Unexpected error during withdrawal request.");
       }
