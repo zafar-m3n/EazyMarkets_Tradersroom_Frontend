@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-manrope: "Manrope", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+
+  --color-primary: #fafafa;
+  --color-accent: #0bf40a;
+  --color-secondary: #010101;
+}
+
+/* ---------- SHARED STYLES ---------- */
+.react-international-phone-input-container {
+  border-radius: 0.25rem;
+  border-width: 1px;
+  transition: all 0.2s ease-in-out;
+  width: 100%;
+}
+
+.react-international-phone-input-container:focus-within {
+  border-color: #0bf40a !important;
+  box-shadow: 0 0 0 2px rgba(11, 244, 10, 0.2);
+}
+
+.react-international-phone-input-container input {
+  border: none !important;
+  outline: none !important;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.25rem !important;
+}
+
+/* ---------- LIGHT MODE ---------- */
+.react-international-phone-input-container {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.react-international-phone-input-container input::placeholder {
+  color: #6b7280 !important;
+}
+
+.react-international-phone-country-selector-button {
+  background-color: transparent !important;
+  color: #1f2937 !important;
+  border-right: 1px solid #d1d5db !important;
+  border-left: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.react-international-phone-country-selector-dropdown {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item {
+  color: #1f2937 !important;
+}
+
+/* ✨ Accent hover */
+.react-international-phone-country-selector-dropdown__list-item--focused {
+  background-color: rgba(11, 244, 10, 0.1) !important;
+}
+
+/* ---------- DARK MODE ---------- */
+.dark .react-international-phone-input-container {
+  background-color: #111827 !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #374151 !important;
+}
+
+.dark .react-international-phone-input-container input {
+  background-color: #111827 !important;
+  color: #f3f4f6 !important;
+  border: none !important;
+}
+
+.dark .react-international-phone-input-container input::placeholder {
+  color: #9ca3af !important;
+}
+
+.dark .react-international-phone-country-selector-button {
+  background-color: transparent !important;
+  color: #f3f4f6 !important;
+  border-right: 1px solid #374151 !important;
+  border-left: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.dark .react-international-phone-country-selector-dropdown {
+  background-color: #1f2937 !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #374151 !important;
+}
+
+.dark .react-international-phone-country-selector-dropdown__list-item {
+  color: #f3f4f6 !important;
+}
+
+.dark .react-international-phone-country-selector-dropdown__list-item--focused {
+  background-color: rgba(11, 244, 10, 0.2) !important;
+}
