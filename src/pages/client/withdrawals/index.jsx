@@ -60,7 +60,7 @@ const ClientWithdrawals = () => {
       const res = await API.private.createWithdrawalRequest(formData);
       if (res.status === 201 && res.data.code === "OK") {
         Notification.success(res.data.data.message || "Withdrawal request submitted successfully.");
-        navigate("/wallet-history");
+        navigate("/dashboard"); // was /wallet-history (temporarily disabled)
       } else {
         Notification.error(res.data.error || "Unexpected error during withdrawal request.");
       }

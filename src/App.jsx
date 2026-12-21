@@ -13,7 +13,8 @@ import DashboardPage from "@/pages/client/dashboard";
 import DepositsPage from "@/pages/client/deposits";
 import DepositRequestPage from "@/pages/client/deposits/DepositRequest";
 import WithdrawalsPage from "@/pages/client/withdrawals";
-import WalletHistoryPage from "@/pages/client/wallet-history";
+// Wallet history temporarily disabled
+// import WalletHistoryPage from "@/pages/client/wallet-history";
 import TicketsPage from "@/pages/client/tickets";
 import SupportTicketDetails from "@/pages/client/tickets/SupportTicketDetails";
 import MarketEventsPage from "@/pages/client/market-events";
@@ -42,7 +43,7 @@ function App() {
     { path: "/deposits", element: DepositsPage },
     { path: "/deposits/new/:methodId", element: DepositRequestPage },
     { path: "/withdrawals", element: WithdrawalsPage },
-    { path: "/wallet-history", element: WalletHistoryPage },
+    // { path: "/wallet-history", element: WalletHistoryPage },
     { path: "/tickets", element: TicketsPage },
     { path: "/tickets/:ticketId", element: SupportTicketDetails },
     { path: "/market-events", element: MarketEventsPage },

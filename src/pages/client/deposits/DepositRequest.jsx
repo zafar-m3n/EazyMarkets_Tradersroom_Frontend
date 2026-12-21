@@ -58,7 +58,7 @@ const DepositRequest = () => {
       const res = await API.private.createDepositRequest(formData);
       if (res.status === 201 && res.data.code === "OK") {
         Notification.success(res.data.data.message || "Deposit request submitted successfully.");
-        navigate("/wallet-history");
+        navigate("/dashboard"); // was /wallet-history (temporarily disabled)
       }
     } catch (error) {
       const msg = error.response?.data?.message || "Failed to submit deposit request.";

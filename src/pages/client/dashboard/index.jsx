@@ -12,12 +12,12 @@ const Dashboard = () => {
   const userName = user?.full_name || "User";
 
   const cards = [
-    {
-      icon: "mdi:wallet-outline",
-      title: "Wallet",
-      description: "Check your balance and view wallet details.",
-      route: "/wallet-history",
-    },
+    // {
+    //   icon: "mdi:wallet-outline",
+    //   title: "Wallet",
+    //   description: "Check your balance and view wallet details.",
+    //   route: "/wallet-history",
+    // },
     {
       icon: "mdi:bank-transfer",
       title: "Deposit",
